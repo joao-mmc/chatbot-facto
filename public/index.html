@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#202c35">
+    <meta name="description" content="Chatbot de demonstração para organizar um atendimento comercial. Gratuito, aberto e sem chave de API.">
+    <title>Facto · Vamos conversar</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#message-input">Ir para a conversa</a>
+    <header class="site-header">
+      <a class="wordmark" href="/" aria-label="Facto, início">facto<span aria-hidden="true">.</span></a>
+      <a class="source-link" href="https://github.com/joao-mmc/chatbot-facto" target="_blank" rel="noopener noreferrer">Código aberto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </header>
+
+    <main class="workspace">
+      <aside class="introduction">
+        <h1>Uma boa conversa começa aqui.</h1>
+        <p class="intro-copy">Conte o que você precisa. A gente organiza o próximo passo em um resumo que fica com você.</p>
+        <details id="summary-panel" class="lead-summary">
+          <summary>Seu atendimento <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <dl id="lead-fields">
+            <div><dt>Nome</dt><dd data-field="name">Ainda não informado</dd></div>
+            <div><dt>Empresa</dt><dd data-field="company">Ainda não informada</dd></div>
+            <div><dt>Necessidade</dt><dd data-field="need">Ainda não informada</dd></div>
+            <div><dt>Prazo</dt><dd data-field="timeline">Ainda não informado</dd></div>
+            <div><dt>Contato</dt><dd data-field="contact">Opcional</dd></div>
+          </dl>
+        </details>
+        <p class="local-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Seus dados ficam nesta aba. Nada é enviado à Facto.</p>
+      </aside>
+
+      <section class="conversation" aria-labelledby="chat-title">
+        <header class="chat-header">
+          <div class="assistant-identity"><span class="assistant-avatar" aria-hidden="true">f.</span><div><h2 id="chat-title">Assistente Facto</h2><p>Demonstração · conversa guiada</p></div></div>
+          <button id="restart-button" class="text-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg><span>Recomeçar</span></button>
+        </header>
+        <div class="progress-area"><p id="step-label">Passo 1 de 6 · Seu nome</p><progress id="conversation-progress" value="0" max="6" aria-label="Progresso do atendimento"></progress></div>
+        <div id="restart-confirmation" class="restart-confirmation" hidden>
+          <p>Recomeçar apaga a conversa e as respostas desta aba.</p>
+          <div><button id="confirm-restart" class="small-button" type="button">Sim, recomeçar</button><button id="cancel-restart" class="text-button" type="button">Continuar conversa</button></div>
+        </div>
+        <div id="messages" class="messages" role="log" aria-label="Mensagens do atendimento" aria-live="polite" aria-relevant="additions"></div>
+        <div class="chat-controls">
+          <div id="completion" class="completion" hidden><div><h3>Seu resumo está pronto.</h3><p>Baixe uma cópia para continuar a conversa pelo canal que preferir.</p></div><button id="download-button" class="primary-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Baixar resumo</button></div>
+          <div id="quick-replies" class="quick-replies" role="group" aria-label="Respostas sugeridas"></div>
+          <form id="message-form" class="composer">
+            <label class="visually-hidden" for="message-input">Sua mensagem</label>
+            <textarea id="message-input" name="message" rows="1" maxlength="1000" placeholder="Digite sua resposta…" autocomplete="off" required></textarea>
+            <button id="send-button" class="send-button" type="submit" disabled><span>Enviar</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          </form>
+          <div class="composer-footer"><button id="back-button" class="back-button" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 7-5 5 5 5"/></svg>Voltar uma pergunta</button><span>Sem IA · sem envio de dados</span></div>
+          <p id="status-message" class="status-message" role="status"></p>
+        </div>
+        <noscript>Ative o JavaScript no navegador para conversar com o assistente. Esta demonstração funciona sem conta ou chave de API.</noscript>
+      </section>
+    </main>
+    <footer class="site-footer"><span>Uma conversa. Um próximo passo.</span><span>Facto Chatbot · v0.1 · MIT</span></footer>
+  </body>
+</html>
